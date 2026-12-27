@@ -76,9 +76,9 @@ h1 .hl{background:var(--yellow);border:2px solid var(--ink);border-radius:.18em;
 .hero-best{position:absolute;z-index:4;left:14px;top:42px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:6px 10px;font-size:.76rem;font-weight:900;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
 .hero-title{position:absolute;z-index:4;left:14px;right:14px;bottom:42px;background:rgba(255,253,244,.94);border:2px solid var(--ink);border-radius:16px;padding:9px 11px;font-weight:900;line-height:1.2;box-shadow:3px 3px 0 var(--ink)}
 .hero-title small{display:block;color:var(--muted);font-weight:800;margin-top:2px}
-.hero-dots{position:absolute;z-index:6;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px}
-.hero-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.65);border:1.5px solid var(--ink);transition:.2s ease}
-.hero-dots i.active{background:var(--yellow);transform:scale(1.25)}
+.hero-dots{position:absolute;z-index:6;right:14px;top:92px;display:flex;flex-direction:column;gap:7px}
+.hero-dots button{width:13px;height:13px;padding:0;cursor:pointer;border-radius:50%;background:rgba(255,255,255,.65);border:1.5px solid var(--ink);transition:.2s ease}
+.hero-dots button.active{background:var(--yellow);transform:scale(1.25)}
 .swipe-hint{position:absolute;z-index:5;left:8%;bottom:58px;background:white;border:2px solid var(--ink);border-radius:999px;padding:8px 12px;font-weight:900;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
 .phone:before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);width:34%;height:19px;background:var(--ink);border-radius:999px;z-index:3}
 @keyframes floaty{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-10px)}}
@@ -252,7 +252,7 @@ footer{padding:34px 0 110px;color:var(--muted);font-weight:700}
         <div class="hero-slide"><span class="hero-best">Client work · 02</span><video src="https://vqgnxqabvmmpfoiceass.supabase.co/storage/v1/object/public/portfolio-videos/work-face-cream.mp4" poster="https://vqgnxqabvmmpfoiceass.supabase.co/storage/v1/object/public/portfolio-videos/work-face-cream-poster.jpg" muted loop playsinline preload="metadata"></video><div class="hero-title">Face Cream Sales Video<small>35+ second sales story</small></div></div>
         <div class="hero-slide"><span class="hero-best">Style proof · 03</span><video src="https://vqgnxqabvmmpfoiceass.supabase.co/storage/v1/object/public/portfolio-videos/sample-dove-concept.mp4" poster="https://vqgnxqabvmmpfoiceass.supabase.co/storage/v1/object/public/portfolio-videos/sample-poster.jpg" muted loop playsinline preload="metadata"></video><div class="hero-title">Style Proof Sample<small>Concept sample · not a brand commission</small></div></div>
       </div>
-      <div class="hero-dots" id="heroDots" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+      <div class="hero-dots" id="heroDots" aria-label="Choose best ad video"><button type="button" class="active" aria-label="Show Skin Glow ad"></button><button type="button" aria-label="Show Face Cream ad"></button><button type="button" aria-label="Show Style Proof sample"></button></div>
     </div>
     <div class="swipe-hint">← Swipe best work →</div>
     <div class="chat-bubble chat-a">“Hii nzuri sana.”<small>Real client feedback after delivery</small></div>
@@ -433,7 +433,7 @@ var SUPABASE_VIDEOS_TABLE = "portfolio_videos";
   }
 
   var heroTrack = document.getElementById("heroTrack");
-  var heroDots = document.querySelectorAll("#heroDots i");
+  var heroDots = document.querySelectorAll("#heroDots button");
   var heroVideos = heroTrack ? heroTrack.querySelectorAll("video") : [];
   function setHeroVideo(index){
     heroVideos.forEach(function(video, i){
@@ -453,6 +453,9 @@ var SUPABASE_VIDEOS_TABLE = "portfolio_videos";
         heroTicking = false;
       });
     }, {passive:true});
+    heroDots.forEach(function(dot, index){
+      dot.addEventListener("click", function(){ heroTrack.scrollTo({left:index * heroTrack.clientWidth, behavior:"smooth"}); });
+    });
     heroVideos.forEach(function(video){
       video.addEventListener("click", function(){ if(video.paused){ video.play(); } else { video.pause(); } });
     });
